@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nome Attività - Menu & Ordini</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: #fdfbf7; color: #2c1d11; padding-bottom: 60px; scroll-behavior: smooth; }
+    header { background-color: #1a1a1a; color: #fff; padding: 12px 10px; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #d4af37; }
+    header h1 { font-size: 1.8rem; margin-bottom: 4px; color: #d4af37; font-weight: 700; font-style: italic; letter-spacing: 1px; }
+    .subtext { font-size: 0.75rem; color: #ddd; margin-bottom: 8px; font-style: italic; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 20px; overflow-x: auto; white-space: nowrap; padding: 4px 10px; }
+    nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    nav a:hover { color: #d4af37; }
+    .hero { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80'); background-size: cover; color: white; text-align: center; padding: 30px 15px; }
+    .hero h2 { font-size: 1.8rem; color: #d4af37; margin-bottom: 6px; }
+    .container { max-width: 950px; margin: 20px auto; padding: 0 15px; }
+    section { margin-bottom: 30px; }
+    h3 { border-bottom: 3px solid #d4af37; padding-bottom: 6px; margin-bottom: 16px; font-size: 1.25rem; }
+    .carousel-container { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: thin; scrollbar-color: #d4af37 #eee; }
+    .card { min-width: 200px; max-width: 200px; height: 165px; background: white; padding: 12px; border-radius: 10px; border: 1px solid #e2e2e2; display: flex; flex-direction: column; justify-content: space-between; text-align: left; flex-shrink: 0; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-3px); border-color: #d4af37; }
+    .card h4 { font-size: 0.95rem; margin-bottom: 4px; color: #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .descrizione { font-size: 0.72rem; color: #555; margin-bottom: 4px; max-height: 32px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .price { font-size: 0.95rem; font-weight: bold; color: #b30000; margin-bottom: 4px; }
+    .btn { background-color: #d4af37; color: #1a1a1a; border: none; padding: 6px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; text-align: center; font-size: 0.85rem; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 200; justify-content: center; align-items: center; padding: 15px; }
+    .modal-content { background: white; border-radius: 12px; max-width: 420px; width: 100%; padding: 22px; position: relative; border: 2px solid #d4af37; text-align: left; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; border: none; background: none; cursor: pointer; color: #555; }
+    .allergens { color: #b30000; font-weight: 600; background: #fff5f5; padding: 10px; border-radius: 6px; margin: 12px 0; font-size: 0.85rem; border-left: 4px solid #b30000; }
+    label { font-size: 0.85rem; font-weight: 700; color: #333; display: block; margin-top: 8px; }
+    textarea, input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; margin: 5px 0 10px 0; font-size: 0.85rem; outline: none; }
+    .calcolo-box, .info-bar { background: white; padding: 18px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 15px; }
+    #lista-selezionati { list-style: none; margin-bottom: 15px; }
+    #lista-selezionati li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+    .totale-box { border-top: 2px solid #d4af37; padding-top: 12px; display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem; }
+    .btn-whatsapp { background-color: #25D366; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 15px; width: 100%; cursor: pointer; }
+    .consegna-container { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .consegna-container input { width: 18px; height: 18px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍔 Nome Attività</h1>
+    <div class="subtext">Asporto & Domicilio</div>
+    <nav>
+      <ul>
+        <li><a href="#carrello">🛒 Carrello</a></li>
+        <li><a href="#chi-siamo">Info & Orari</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>Benvenuti</h2>
+    <p>Il tuo locale di fiducia comodamente online</p>
+  </div>
+
+  <div class="container">
+    
+    <section id="categoria-1">
+      <h3>Categoria Principale</h3>
+      <div class="carousel-container">
+        
+        <div class="card product-card" data-nome="Prodotto Uno" data-prezzo="7.00" data-desc="Ingredienti o descrizione del prodotto" data-allergeni="Glutine, Lattosio">
+          <h4>Prodotto Uno</h4>
+          <p class="descrizione">Ingredienti o descrizione del prodotto</p>
+          <div class="price">€ 7,00</div>
+          <div class="btn">Visualizza</div>
+        </div>
+
+        <div class="card product-card" data-nome="Prodotto Due" data-prezzo="8.50" data-desc="Ingredienti o descrizione del prodotto" data-allergeni="Glutine">
+          <h4>Prodotto Due</h4>
+          <p class="descrizione">Ingredienti o descrizione del prodotto</p>
+          <div class="price">€ 8,50</div>
+          <div class="btn">Visualizza</div>
+        </div>
+
+      </div>
+    </section>
+    <section id="carrello">
+      <h3>Carrello & Ordine</h3>
+      <div class="calcolo-box">
+        <ul id="lista-selezionati">
+          <li style="color:#777; justify-content:center;">Il carrello è vuoto</li>
+        </ul>
+
+        <label class="consegna-container">
+          <input type="checkbox" id="spunta-spedizione" onchange="aggiornaCarrello()"> Consegna a domicilio (+€ 2,00)
+        </label>
+
+        <div class="totale-box">
+          <span>Totale:</span>
+          <span id="totale-prezzo">€ 0.00</span>
+        </div>
+        
+        <label for="nome-cliente">Il tuo Nome:</label>
+        <input type="text" id="nome-cliente" placeholder="Es. Mario Rossi">
+        
+        <label for="note-cliente">Note per l'ordine:</label>
+        <textarea id="note-cliente" placeholder="Es. Indirizzo, orario desiderato, ..."></textarea>
+        
+        <button class="btn-whatsapp" id="invia-whatsapp">Invia Ordine su WhatsApp 📱</button>
+      </div>
+    </section>
+
+    <section id="chi-siamo">
+      <h3>Chi Siamo & Orari</h3>
+      <div class="info-bar">
+        <p style="margin-bottom: 10px;"><strong>Nome Attività</strong> - Descrizione breve del locale.</p>
+        <p style="margin-bottom: 6px;">📍 <strong>Indirizzo:</strong> Via Roma n. 1, Città (Provincia)</p>
+        <p style="margin-bottom: 10px;">🕒 <strong>Orari:</strong> Lunedì - Domenica: <strong>18:00 - 23:00</strong></p>
+        <p style="margin-bottom: 15px;">📞 <strong>Tel / WhatsApp:</strong> +39 000 0000000</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="modal" id="modal-prodotto">
+    <div class="modal-content">
+      <button class="close-btn" id="chiudi-modal">×</button>
+      <h3 id="modal-nome" style="border:none; margin-bottom:8px;"></h3>
+      <p id="modal-desc" style="color:#555; font-size:0.9rem; margin-bottom:10px;"></p>
+      <div class="price" id="modal-prezzo" style="font-size:1.2rem;"></div>
+      <div class="allergens" id="modal-allergeni"></div>
+      
+      <label for="modal-note">Note personali per questo articolo:</label>
+      <input type="text" id="modal-note" placeholder="Es. Senza cipolla, ben cotto...">
+      
+      <button class="btn" id="aggiungi-al-carrello" style="margin-top:10px; padding:12px;">Aggiungi al Carrello</button>
+    </div>
+  </div>
+
+  <script>
+    let carrello = [];
+    let prodottoCorrente = null;
+
+    const modal = document.getElementById('modal-prodotto');
+    const chiudiModal = document.getElementById('chiudi-modal');
+    const btnAggiungi = document.getElementById('aggiungi-al-carrello');
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => {
+        prodottoCorrente = {
+          nome: card.dataset.nome,
+          prezzo: parseFloat(card.dataset.prezzo),
+          desc: card.dataset.desc,
+          allergeni: card.dataset.allergeni
+        };
+        document.getElementById('modal-nome').innerText = prodottoCorrente.nome;
+        document.getElementById('modal-desc').innerText = prodottoCorrente.desc;
+        document.getElementById('modal-prezzo').innerText = '€ ' + prodottoCorrente.prezzo.toFixed(2);
+        document.getElementById('modal-allergeni').innerText = '⚠️ Allergeni: ' + prodottoCorrente.allergeni;
+        document.getElementById('modal-note').value = '';
+        modal.style.display = 'flex';
+      });
+    });
+
+    chiudiModal.addEventListener('click', () => { modal.style.display = 'none'; });
+    window.addEventListener('click', (e) => { if (e.target == modal) modal.style.display = 'none'; });
+
+    btnAggiungi.addEventListener('click', () => {
+      const note = document.getElementById('modal-note').value;
+      carrello.push({ ...prodottoCorrente, note });
+      aggiornaCarrello();
+      modal.style.display = 'none';
+    });
+
+    function aggiornaCarrello() {
+      const lista = document.getElementById('lista-selezionati');
+      const totaleEl = document.getElementById('totale-prezzo');
+      const spesaSpedizione = document.getElementById('spunta-spedizione').checked;
+      
+      lista.innerHTML = '';
+      if (carrello.length === 0) {
+        lista.innerHTML = '<li style="color:#777; justify-content:center;">Il carrello è vuoto</li>';
+        totaleEl.innerText = '€ 0.00';
+        return;
+      }
+      
+      let totale = 0;
+      carrello.forEach((item, index) => {
+        totale += item.prezzo;
+        const li = document.createElement('li');
+        li.innerHTML = `<span><strong>${item.nome}</strong> ${item.note ? '<br><small style="color:#666">Note: '+item.note+'</small>' : ''}</span>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                          <span>€ ${item.prezzo.toFixed(2)}</span>
+                          <button onclick="rimuoviItem(${index})" style="background:#b30000; color:white; border:none; border-radius:4px; padding:2px 6px; cursor:pointer;">X</button>
+                        </div>`;
+        lista.appendChild(li);
+      });
+
+      if (spesaSpedizione) {
+        totale += 2.00;
+        const liSpedizione = document.createElement('li');
+        liSpedizione.innerHTML = `<span><strong>Consegna a domicilio</strong></span>
+                                  <div style="display:flex; align-items:center; gap:10px;">
+                                    <span>€ 2.00</span>
+                                  </div>`;
+        lista.appendChild(liSpedizione);
+      }
+
+      totaleEl.innerText = '€ ' + totale.toFixed(2);
+    }
+
+    window.rimuoviItem = function(index) {
+      carrello.splice(index, 1);
+      aggiornaCarrello();
+    };
+
+    document.getElementById('invia-whatsapp').addEventListener('click', () => {
+      if (carrello.length === 0) {
+        alert('Il carrello è vuoto!');
+        return;
+      }
+      const nomeCliente = document.getElementById('nome-cliente').value.trim();
+      const noteCliente = document.getElementById('note-cliente').value.trim();
+      const spesaSpedizione = document.getElementById('spunta-spedizione').checked;
+
+      if (!nomeCliente) {
+        alert('Inserisci il tuo nome per procedere.');
+        return;
+      }
+      let testo = `*Nuovo Ordine - Nome Attività*%0A`;
+      testo += `Cliente: *${nomeCliente}*%0A`;
+      if (noteCliente) testo += `Note generali: ${noteCliente}%0A`;
+      testo += `%0A*Dettaglio Ordine:*%0A`;
+      
+      let totale = 0;
+      carrello.forEach(item => {
+        testo += `- ${item.nome} (€ ${item.prezzo.toFixed(2)}) ${item.note ? '['+item.note+']' : ''}%0A`;
+        totale += item.prezzo;
+      });
+
+      if (spesaSpedizione) {
+        totale += 2.00;
+        testo += `- Consegna a domicilio (€ 2.00)%0A`;
+      }
+
+      totale += 0; // Segnaposto numerico
+      testo += `%0A*Totale:* € ${totale.toFixed(2)}`;
+      
+      // Sostituisci il numero 390000000000 con il numero WhatsApp del locale
+      window.open(`https://wa.me/390000000000?text=${testo}`, '_blank');
+    });
+  </script>
+</body>
+</html>
